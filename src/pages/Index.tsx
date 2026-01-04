@@ -93,7 +93,7 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>The Modern Project Manager's Guide | From Scrum to Shape Up</title>
+        <title>From Scrum to Shape Up: Real-World Insights for Distributed Teams</title>
         <meta
           name="description"
           content="Battle-tested insights for distributed teams transitioning from Scrum to Shape Up. Learn communication principles, bug management, and effective retrospectives."

@@ -1,4 +1,4 @@
-import { Heart, Linkedin, Mail, Coffee } from "lucide-react";
+import { Heart, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const AuthorFooter = () => {
@@ -30,7 +30,7 @@ const AuthorFooter = () => {
           <Button
             variant="outline"
             className="gap-2"
-            onClick={() => window.open("https://www.linkedin.com/in/annaavetisyan", "_blank")}
+            onClick={() => window.open("https://www.linkedin.com/in/annaav/", "_blank")}
           >
             <Linkedin className="w-4 h-4" />
             Connect on LinkedIn
@@ -39,7 +39,7 @@ const AuthorFooter = () => {
           <Button
             variant="outline"
             className="gap-2"
-            onClick={() => window.location.href = "mailto:anna@example.com"}
+            onClick={() => window.location.href = "mailto:aavetissyan@gmail.com"}
           >
             <Mail className="w-4 h-4" />
             Get in Touch
@@ -47,10 +47,10 @@ const AuthorFooter = () => {
 
           <Button
             className="gap-2 bg-primary hover:bg-primary/90"
-            onClick={() => window.open("https://buymeacoffee.com", "_blank")}
+            onClick={() => window.open("https://buy.stripe.com/28E5kDeT58zRfZs8Bxcs800", "_blank")}
           >
-            <Coffee className="w-4 h-4" />
-            Buy Me a Coffee
+            <Heart className="w-4 h-4" />
+            Support this guide
           </Button>
         </div>
 
