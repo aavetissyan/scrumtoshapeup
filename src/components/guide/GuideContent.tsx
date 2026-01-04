@@ -11,7 +11,7 @@ const GuideContent = () => {
           From Scrum to Shape Up: Real-World Insights for Distributed Teams
         </h1>
         <p className="text-xl md:text-2xl text-muted-foreground font-light mb-6">
-          From Scrum to Shape Up: Real-World Insights for Distributed Teams
+          A practical guide by Anna Avetisyan
         </p>
         <p className="text-base text-foreground/70 border-l-2 border-primary/30 pl-4">
           Battle-tested insights from the trenches by a PM who actually made the transition work
