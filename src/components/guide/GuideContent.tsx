@@ -8,7 +8,7 @@ const GuideContent = () => {
       {/* Hero Section */}
       <header id="introduction" className="mb-16 scroll-mt-8">
         <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
-          The Modern Project Manager's Guide
+          From Scrum to Shape Up: Real-World Insights for Distributed Teams
         </h1>
         <p className="text-xl md:text-2xl text-muted-foreground font-light mb-6">
           From Scrum to Shape Up: Real-World Insights for Distributed Teams
