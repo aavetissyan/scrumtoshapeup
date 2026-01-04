@@ -1,6 +1,7 @@
 import GuideSection from "./GuideSection";
 import ComparisonTable from "./ComparisonTable";
 import Blockquote from "./Blockquote";
+import SocialShare from "./SocialShare";
 
 const GuideContent = () => {
   return (
@@ -875,6 +876,8 @@ const GuideContent = () => {
           Good luck on your journey.
         </p>
       </GuideSection>
+
+      <SocialShare />
     </article>
   );
 };
