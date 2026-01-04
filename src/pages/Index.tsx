@@ -3,7 +3,8 @@ import TableOfContents from "@/components/guide/TableOfContents";
 import GuideContent from "@/components/guide/GuideContent";
 import AuthorFooter from "@/components/guide/AuthorFooter";
 import ReadingProgress from "@/components/guide/ReadingProgress";
-import { Helmet } from "react-helmet";
+import SEOHead from "@/components/SEOHead";
+import { usePageView, useScrollDepth, useTimeOnPage } from "@/hooks/use-analytics";
 
 const sections = [
   {
@@ -69,6 +70,11 @@ const sections = [
 const Index = () => {
   const [activeSection, setActiveSection] = useState("introduction");
 
+  // Analytics tracking
+  usePageView("From Scrum to Shape Up Guide");
+  useScrollDepth();
+  useTimeOnPage();
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -92,19 +98,7 @@ const Index = () => {
 
   return (
     <>
-      <Helmet>
-        <title>From Scrum to Shape Up: Real-World Insights for Distributed Teams</title>
-        <meta
-          name="description"
-          content="Battle-tested insights for distributed teams transitioning from Scrum to Shape Up. Learn communication principles, bug management, and effective retrospectives."
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
-      </Helmet>
+      <SEOHead />
 
       <ReadingProgress />
 
