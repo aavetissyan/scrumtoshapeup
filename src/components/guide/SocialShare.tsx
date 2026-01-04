@@ -1,17 +1,19 @@
 import { Twitter, Linkedin, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { trackSocialShare } from "@/hooks/use-analytics";
 
 const SocialShare = () => {
   const pageUrl = encodeURIComponent(window.location.href);
   const pageTitle = encodeURIComponent("From Scrum to Shape Up: Real-World Insights for Distributed Teams");
-  const pageDescription = encodeURIComponent("Battle-tested insights for distributed teams transitioning from Scrum to Shape Up.");
 
   const shareOnTwitter = () => {
+    trackSocialShare("Twitter");
     const twitterUrl = `https://twitter.com/intent/tweet?url=${pageUrl}&text=${pageTitle}`;
     window.open(twitterUrl, "_blank", "width=550,height=420");
   };
 
   const shareOnLinkedIn = () => {
+    trackSocialShare("LinkedIn");
     const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
     window.open(linkedInUrl, "_blank", "width=550,height=420");
   };

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { trackTocClick } from "@/hooks/use-analytics";
 
 interface Section {
   id: string;
@@ -40,7 +41,8 @@ const TableOfContents = ({ sections, activeSection }: TableOfContentsProps) => {
     setExpandedSections(newExpanded);
   };
 
-  const scrollToSection = (id: string) => {
+  const scrollToSection = (id: string, title: string) => {
+    trackTocClick(title);
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -60,7 +62,7 @@ const TableOfContents = ({ sections, activeSection }: TableOfContentsProps) => {
             if (hasChildren) {
               toggleSection(section.id);
             }
-            scrollToSection(section.id);
+            scrollToSection(section.id, section.title);
           }}
           className={cn(
             "w-full text-left py-2 px-3 rounded-md text-sm transition-all duration-200 flex items-center gap-2 group",

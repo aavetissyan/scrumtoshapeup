@@ -1,5 +1,6 @@
 import { Heart, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { trackExternalLink, trackSupportClick } from "@/hooks/use-analytics";
 
 const AuthorFooter = () => {
   return (
@@ -30,7 +31,10 @@ const AuthorFooter = () => {
           <Button
             variant="outline"
             className="gap-2"
-            onClick={() => window.open("https://www.linkedin.com/in/annaav/", "_blank")}
+            onClick={() => {
+              trackExternalLink("https://www.linkedin.com/in/annaav/", "LinkedIn");
+              window.open("https://www.linkedin.com/in/annaav/", "_blank");
+            }}
           >
             <Linkedin className="w-4 h-4" />
             Connect on LinkedIn
@@ -39,7 +43,10 @@ const AuthorFooter = () => {
           <Button
             variant="outline"
             className="gap-2"
-            onClick={() => window.location.href = "mailto:aavetissyan@gmail.com"}
+            onClick={() => {
+              trackExternalLink("mailto:aavetissyan@gmail.com", "Email");
+              window.location.href = "mailto:aavetissyan@gmail.com";
+            }}
           >
             <Mail className="w-4 h-4" />
             Get in Touch
@@ -47,7 +54,10 @@ const AuthorFooter = () => {
 
           <Button
             className="gap-2 bg-primary hover:bg-primary/90"
-            onClick={() => window.open("https://buy.stripe.com/28E5kDeT58zRfZs8Bxcs800", "_blank")}
+            onClick={() => {
+              trackSupportClick();
+              window.open("https://buy.stripe.com/28E5kDeT58zRfZs8Bxcs800", "_blank");
+            }}
           >
             <Heart className="w-4 h-4" />
             Support this guide
