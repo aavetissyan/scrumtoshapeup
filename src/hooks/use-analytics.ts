@@ -47,6 +47,8 @@ export const useScrollDepth = () => {
   const milestones = useRef<Set<number>>(new Set());
   
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -105,6 +107,7 @@ export const useSectionView = (sectionId: string, sectionName: string) => {
   const hasTracked = useRef(false);
   
   useEffect(() => {
+    if (typeof document === "undefined") return;
     const element = document.getElementById(sectionId);
     if (!element) return;
     

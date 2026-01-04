@@ -1,3 +1,5 @@
+"use client";
+
 import { Heart, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackExternalLink, trackSupportClick } from "@/hooks/use-analytics";

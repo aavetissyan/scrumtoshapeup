@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -22,13 +24,16 @@ const TableOfContents = ({ sections, activeSection }: TableOfContentsProps) => {
 
   // Auto-expand parent sections when active section changes
   useEffect(() => {
-    const newExpanded = new Set(expandedSections);
-    sections.forEach((section) => {
-      if (section.children?.some((child) => child.id === activeSection)) {
-        newExpanded.add(section.id);
-      }
+    setExpandedSections((prevExpanded) => {
+      const newExpanded = new Set(prevExpanded);
+      sections.forEach((section) => {
+        if (section.children?.some((child) => child.id === activeSection)) {
+          newExpanded.add(section.id);
+        }
+      });
+      return newExpanded;
     });
-    setExpandedSections(newExpanded);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeSection]);
 
   const toggleSection = (sectionId: string) => {

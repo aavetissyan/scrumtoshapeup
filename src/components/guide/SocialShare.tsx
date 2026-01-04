@@ -1,18 +1,31 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import { Twitter, Linkedin, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackSocialShare } from "@/hooks/use-analytics";
 
 const SocialShare = () => {
-  const pageUrl = encodeURIComponent(window.location.href);
-  const pageTitle = encodeURIComponent("From Scrum to Shape Up: Real-World Insights for Distributed Teams");
+  const [pageUrl, setPageUrl] = useState("");
+  const pageTitle = encodeURIComponent(
+    "From Scrum to Shape Up: Real-World Insights for Distributed Teams"
+  );
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setPageUrl(encodeURIComponent(window.location.href));
+    }
+  }, []);
 
   const shareOnTwitter = () => {
+    if (!pageUrl) return;
     trackSocialShare("Twitter");
     const twitterUrl = `https://twitter.com/intent/tweet?url=${pageUrl}&text=${pageTitle}`;
     window.open(twitterUrl, "_blank", "width=550,height=420");
   };
 
   const shareOnLinkedIn = () => {
+    if (!pageUrl) return;
     trackSocialShare("LinkedIn");
     const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
     window.open(linkedInUrl, "_blank", "width=550,height=420");

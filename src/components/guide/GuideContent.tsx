@@ -22,19 +22,19 @@ const GuideContent = () => {
       {/* Introduction */}
       <section className="mb-16">
         <p>
-          When we started our Shape Up transition, we weren't looking for a new methodology just to shake things up. We were a distributed team struggling with specific, persistent problems that our current Scrum implementation wasn't solving despite our continuous adaptations.
+          When we started our Shape Up transition, we weren&apos;t looking for a new methodology just to shake things up. We were a distributed team struggling with specific, persistent problems that our current Scrum implementation wasn&apos;t solving despite our continuous adaptations.
         </p>
         <p>
           We had always been mindful about adapting methodologies to our needs rather than following them blindly. We tried various approaches and adjusted them to our context. But we kept hitting the same walls: business context got lost between different teams, quarterly plans became obsolete within weeks, and the development process had become more about delivering features than solving user problems.
         </p>
         <p>
-          This guide documents what we learned transitioning from Scrum to Shape Up. We discovered that the real transformation wasn't about the methodology itself—it was about finding principles that helped our team shift from feature delivery to problem-solving. Shape Up happened to be the catalyst that worked for our context, but the lessons we learned apply regardless of what framework you use.
+          This guide documents what we learned transitioning from Scrum to Shape Up. We discovered that the real transformation wasn&apos;t about the methodology itself—it was about finding principles that helped our team shift from feature delivery to problem-solving. Shape Up happened to be the catalyst that worked for our context, but the lessons we learned apply regardless of what framework you use.
         </p>
         <p>
-          What we found most valuable wasn't following Shape Up perfectly, but understanding which problems we were actually trying to solve and adapting our approach accordingly. We kept what worked from Scrum, adopted what we needed from Shape Up, and discovered communication and bug management strategies that transformed how we work together.
+          What we found most valuable wasn&apos;t following Shape Up perfectly, but understanding which problems we were actually trying to solve and adapting our approach accordingly. We kept what worked from Scrum, adopted what we needed from Shape Up, and discovered communication and bug management strategies that transformed how we work together.
         </p>
         <p>
-          This guide shares those discoveries—not as prescriptions, but as experiences that might help if you're facing similar challenges.
+          This guide shares those discoveries—not as prescriptions, but as experiences that might help if you&apos;re facing similar challenges.
         </p>
       </section>
 
