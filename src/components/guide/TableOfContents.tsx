@@ -5,6 +5,7 @@ import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { trackTocClick } from "@/hooks/use-analytics";
+import { site, author } from "@/lib/content";
 
 interface Section {
   id: string;
@@ -122,10 +123,10 @@ const TableOfContents = ({ sections, activeSection }: TableOfContentsProps) => {
           {/* Header */}
           <div className="p-6 border-b border-sidebar-border">
             <h2 className="font-display text-lg font-semibold text-sidebar-foreground">
-              PM Guide
+              {site.sidebar.title}
             </h2>
             <p className="text-xs text-sidebar-foreground/60 mt-1">
-              From Scrum to Shape Up
+              {site.sidebar.subtitle}
             </p>
           </div>
 
@@ -136,7 +137,7 @@ const TableOfContents = ({ sections, activeSection }: TableOfContentsProps) => {
 
           {/* Footer */}
           <div className="p-4 border-t border-sidebar-border text-xs text-sidebar-foreground/50">
-            By Anna Avetisyan
+            By {author.name}
           </div>
         </div>
       </aside>

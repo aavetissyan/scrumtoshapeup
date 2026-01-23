@@ -18,7 +18,7 @@ export function StructuredData() {
     dateModified: new Date().toISOString().split("T")[0],
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": "https://scrum-to-shapeup.lovable.app",
+      "@id": "https://scrumtoshapeup.com",
     },
     articleSection: "Project Management",
     keywords: [
@@ -44,13 +44,13 @@ export function StructuredData() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://scrum-to-shapeup.lovable.app",
+        item: "https://scrumtoshapeup.com",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "From Scrum to Shape Up Guide",
-        item: "https://scrum-to-shapeup.lovable.app",
+        item: "https://scrumtoshapeup.com",
       },
     ],
   };

@@ -3,6 +3,7 @@
 import { Heart, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackExternalLink, trackSupportClick } from "@/hooks/use-analytics";
+import { author } from "@/lib/content";
 
 const AuthorFooter = () => {
   return (
@@ -12,18 +13,13 @@ const AuthorFooter = () => {
         <div className="flex flex-col md:flex-row gap-8 items-start">
           <div className="flex-1">
             <h3 className="font-display text-2xl font-semibold text-foreground mb-4">
-              About the Author
+              {author.bio.title}
             </h3>
             <p className="text-foreground/80 mb-4 leading-relaxed">
-              <strong>Anna Avetisyan</strong> is a product manager with extensive experience 
-              leading distributed teams through methodology transitions. After successfully 
-              implementing Shape Up at an e-sports startup, she documented these insights 
-              to help other teams navigate similar challenges.
+              <strong>{author.name}</strong> {author.bio.paragraph1.replace(`${author.name} `, '')}
             </p>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              This guide represents battle-tested insights from real-world implementation—not 
-              theoretical frameworks, but practical lessons learned from the trenches of 
-              product development.
+              {author.bio.paragraph2}
             </p>
           </div>
         </div>
@@ -34,24 +30,24 @@ const AuthorFooter = () => {
             variant="outline"
             className="gap-2"
             onClick={() => {
-              trackExternalLink("https://www.linkedin.com/in/annaav/", "LinkedIn");
-              window.open("https://www.linkedin.com/in/annaav/", "_blank");
+              trackExternalLink(author.linkedIn, "LinkedIn");
+              window.open(author.linkedIn, "_blank");
             }}
           >
             <Linkedin className="w-4 h-4" />
-            Connect on LinkedIn
+            {author.buttons.linkedin}
           </Button>
-          
+
           <Button
             variant="outline"
             className="gap-2"
             onClick={() => {
-              trackExternalLink("mailto:aavetissyan@gmail.com", "Email");
-              window.location.href = "mailto:aavetissyan@gmail.com";
+              trackExternalLink(`mailto:${author.email}`, "Email");
+              window.location.href = `mailto:${author.email}`;
             }}
           >
             <Mail className="w-4 h-4" />
-            Get in Touch
+            {author.buttons.email}
           </Button>
 
           <Button
@@ -62,16 +58,16 @@ const AuthorFooter = () => {
             }}
           >
             <Heart className="w-4 h-4" />
-            Support this guide
+            {author.buttons.support}
           </Button>
         </div>
 
         {/* Copyright */}
         <div className="mt-12 pt-8 border-t border-border/30 text-center text-sm text-muted-foreground">
           <p className="flex items-center justify-center gap-1">
-            Made with <Heart className="w-3 h-3 text-destructive" /> by Anna Avetisyan
+            {author.footer.madeWith} <Heart className="w-3 h-3 text-destructive" /> {author.footer.byLine}
           </p>
-          <p className="mt-2">© {new Date().getFullYear()} All rights reserved.</p>
+          <p className="mt-2">© {new Date().getFullYear()} {author.footer.copyright}</p>
         </div>
       </div>
     </footer>

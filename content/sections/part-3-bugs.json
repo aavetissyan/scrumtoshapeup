@@ -1,0 +1,149 @@
+{
+  "id": "part-3-bugs",
+  "title": "Part III: The Bug Philosophy Revolution",
+  "subtitle": "If there's one thing that will transform your relationship with your development team, it's changing how you think about bugs. This might be the most important section in this entire guide.",
+
+  "confession": {
+    "heading": "Confession Time",
+    "paragraphs": [
+      "I used to get physically anxious every time someone reported a bug. My heart would race, my palms would sweat, and I'd immediately start thinking about whose \"fault\" it was.",
+      "Then I realized something that changed everything: Bugs aren't always indicators of poor work quality."
+    ],
+    "categories": {
+      "intro": "In fact, most bugs fall into categories that have nothing to do with competence:",
+      "items": [
+        { "name": "Legitimate Discovery", "description": "Edge cases that emerge when real users interact with the system in ways you didn't anticipate" },
+        { "name": "Communication Gaps", "description": "Different understanding of requirements between team members" },
+        { "name": "Environmental Issues", "description": "Problems that only occur in specific browsers, devices, or data conditions" },
+        { "name": "Emergent Complexity", "description": "Interactions between system components that couldn't be predicted upfront" },
+        { "name": "Changing Requirements", "description": "What was correct yesterday isn't correct today" }
+      ]
+    }
+  },
+
+  "twoTypes": {
+    "heading": "The Two Types of Bugs Framework",
+    "intro": "Once I stopped taking bugs personally, I could think about them strategically. Here's the framework that transformed how our team handles bugs:",
+    "type1": {
+      "name": "Type 1: Current Iteration Bugs",
+      "subtitle": "Issues within the agreed scope of ongoing work",
+      "characteristics": {
+        "heading": "Characteristics:",
+        "items": [
+          "Discovered during current development cycle",
+          "Related to features team just built",
+          "Within agreed-upon acceptance criteria",
+          "Team has fresh context on the code"
+        ]
+      },
+      "howToHandle": {
+        "heading": "How to Handle:",
+        "items": [
+          "Immediate investigation required",
+          "Pause other current work if necessary",
+          "Treat as process improvement opportunity",
+          "High priority because team has context"
+        ]
+      },
+      "response": "Drop everything and fix it. This represents a breakdown in our current process."
+    },
+    "type2": {
+      "name": "Type 2: Production Legacy Bugs",
+      "subtitle": "Issues in existing, previously delivered features",
+      "characteristics": {
+        "heading": "Characteristics:",
+        "items": [
+          "Discovered after feature completion",
+          "Team may have limited context on original code",
+          "Often edge cases or environmental issues",
+          "May require archaeological investigation"
+        ]
+      },
+      "howToHandle": {
+        "heading": "How to Handle:",
+        "items": [
+          "Treat like any other product backlog item",
+          "Prioritize against new feature development",
+          "Estimate effort like new work",
+          "Consider if it's worth fixing vs workaround"
+        ]
+      },
+      "response": "Add to product backlog. Is this worth two weeks of development time?"
+    }
+  },
+
+  "blockquote": {
+    "quote": "You can't ship anything new if you have to fix the whole world first.",
+    "author": "Ryan Singer",
+    "source": "Shape Up"
+  },
+
+  "strategicManagement": {
+    "heading": "Strategic Bug Management That Actually Works",
+    "intro": "This hit me like a lightning bolt. We were treating every bug as a crisis that had to be solved immediately, which meant we never had time for meaningful improvements.",
+    "principles": {
+      "heading": "Key Principles for Strategic Bug Management",
+      "items": [
+        {
+          "number": 1,
+          "name": "Bugs compete with features for development time",
+          "description": "Every hour spent fixing bugs is an hour not spent building new features or improvements. Make this trade-off explicit in your planning:",
+          "details": [
+            "Quantify the opportunity cost: \"Fixing this bug will take 3 days. That's the same time needed for the new export feature 50 users requested.\"",
+            "Include bugs in your betting table or planning sessions, not as automatic priorities.",
+            "Ask: \"Is fixing this bug more valuable than what we could build instead?\"",
+            "Track time spent on bugs vs. new development to make informed decisions."
+          ]
+        },
+        {
+          "number": 2,
+          "name": "Consider impact and workarounds",
+          "description": "Not all bugs deserve to be fixed. Evaluate each bug through multiple lenses:",
+          "details": [
+            "User impact: How many users are affected? How often does it occur?",
+            "Business impact: Does it affect revenue, reputation, or core functionality?",
+            "Workaround availability: Can users achieve their goal another way?",
+            "Support burden: How much time does customer support spend on this issue?"
+          ],
+          "note": "A bug affecting 1% of users with a documented workaround might never justify the development time. A bug affecting 10% of users in a critical flow demands immediate attention."
+        },
+        {
+          "number": 3,
+          "name": "No blame, just information",
+          "description": "Bugs are data points about your system, not failures of individuals:",
+          "details": [
+            "User behavior insights: Bugs show how real users interact with your product differently than expected.",
+            "System complexity indicators: Where bugs cluster reveals architectural weak points.",
+            "Process gaps: Recurring bug patterns highlight where your development process needs improvement.",
+            "Edge case discovery: Bugs reveal scenarios your team hadn't considered."
+          ],
+          "note": "Create a culture where bugs are discussed analytically: \"This bug tells us users expect X to work with Y\" rather than \"Someone didn't test this properly.\""
+        },
+        {
+          "number": 4,
+          "name": "Perfect is the enemy of shipped",
+          "description": "You cannot fix every bug and still deliver new value. Accept that shipped software will have known issues:",
+          "details": [
+            "Maintain a \"known issues\" list that you consciously choose not to fix",
+            "Set a quality bar: \"We fix bugs that affect >5% of users or block critical paths\"",
+            "Time-box bug fixing: \"We spend 20% of our time on bugs, 80% on new development\"",
+            "Remember that users often prefer new features over perfect existing ones"
+          ],
+          "note": "The goal isn't bug-free software—it's software that delivers value despite its imperfections."
+        }
+      ]
+    },
+    "decisionFramework": {
+      "heading": "The Decision Framework",
+      "intro": "When a bug is reported:",
+      "steps": [
+        "Is it Type 1 or Type 2?",
+        "How many users are affected?",
+        "Is there a workaround?",
+        "What's the business impact?",
+        "What's the effort to fix?"
+      ],
+      "conclusion": "Based on these answers, decide whether to fix now, fix during cool-down, schedule for next cycle, or accept as a known limitation."
+    }
+  }
+}

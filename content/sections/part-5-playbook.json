@@ -1,0 +1,135 @@
+{
+  "id": "part-5-playbook",
+  "title": "Part V: Your Implementation Playbook",
+  "subtitle": "Practical timeline and frameworks for your transition.",
+
+  "intro": {
+    "heading": "Transitioning to Shape Up: A Realistic Timeline",
+    "paragraphs": [
+      "Transitioning methodologies requires careful planning and realistic expectations. You cannot change everything overnight—attempting to do so typically creates more confusion than improvement. Based on our experience, here's a practical timeline that actually works."
+    ]
+  },
+
+  "days1to30": {
+    "heading": "Days 1-30: Foundation Building",
+    "intro": "The first month focuses on education and preparation. Your team needs to understand Shape Up principles before attempting to implement them.",
+    "weeks": [
+      {
+        "name": "Week 1-2: Education and Buy-In",
+        "paragraphs": [
+          "Start by reading the Shape Up book yourself (available free at basecamp.com/shapeup). Share key concepts with your team through discussions rather than mandating reading. Schedule a Shape Up overview session where you present the core concepts and how they might address your current challenges.",
+          "Don't position this as abandoning your current process but as exploring alternatives that might better fit your needs."
+        ]
+      },
+      {
+        "name": "Week 3: Team Formation and Tool Setup",
+        "items": [
+          "Identify your Shaper team—typically a Product Manager, CTO or senior technical lead, and UX Designer",
+          "Set up your documentation tools (Slite, Notion, or any collaborative platform)",
+          "Create an idea collection channel in your communication platform",
+          "Define your initial cycle length—we started with 4 weeks building plus 1 week cool-down"
+        ]
+      },
+      {
+        "name": "Week 4: First Pitch Development",
+        "items": [
+          "Choose a well-understood problem for your first pitch—not your most complex challenge",
+          "Write the pitch using the template provided",
+          "Get feedback from your Shaper team and iterate",
+          "Prepare to present this at your first betting table discussion"
+        ]
+      }
+    ]
+  },
+
+  "days31to60": {
+    "heading": "Days 31-60: First Cycle Execution",
+    "intro": "The second month involves running your first actual Shape Up cycle. This is where theory meets reality.",
+    "weeks": [
+      {
+        "name": "Week 5: Cycle Kickoff",
+        "paragraphs": [
+          "Form your first build team, keeping it small—2 to 4 people maximum. Clearly communicate that this is an experiment and that you'll adjust based on what you learn. Set expectations about the new approach: daily standups will continue but with shifted focus toward problem-solving."
+        ]
+      },
+      {
+        "name": "Week 6-8: Building Phase",
+        "intro": "During the build, you'll notice significant differences from sprint-based work:",
+        "items": [
+          "No sprint ceremonies interrupting flow",
+          "Teams have flexibility to adjust scope while respecting the appetite boundary",
+          "Urgent requests wait for the cool-down period unless they're true emergencies",
+          "Track progress through problem-solving stages rather than task completion percentages"
+        ]
+      },
+      {
+        "name": "Week 9: Cool-Down Period",
+        "items": [
+          "Handle small requests that accumulated during building",
+          "Fix bugs and clean up technical debt",
+          "Prepare for the next cycle",
+          "Schedule technical meetups or knowledge-sharing sessions",
+          "Document what worked and what didn't"
+        ]
+      }
+    ]
+  },
+
+  "days61to90": {
+    "heading": "Days 61-90: Optimization and Scaling",
+    "intro": "The third month focuses on refining your process based on real experience.",
+    "weeks": [
+      {
+        "name": "Week 10: Comprehensive Retrospective",
+        "paragraphs": [
+          "Conduct a thorough retrospective of your first cycle using the Lightning Jam method. Document specific challenges and successes. Adjust your process based on team feedback—don't be rigid about following Shape Up exactly as written."
+        ]
+      },
+      {
+        "name": "Week 11-12: Process Refinement",
+        "items": [
+          "Refine your pitch template based on what you learned",
+          "Adjust your betting table process and decision criteria",
+          "Train additional Shapers if needed",
+          "Document your customized Shape Up process so new team members can understand your approach"
+        ]
+      },
+      {
+        "name": "Week 13: Scaling Considerations",
+        "items": [
+          "Evaluate whether you're ready for multiple concurrent projects",
+          "Consider whether additional teams could adopt this approach",
+          "Plan how to educate stakeholders about the new process",
+          "Create onboarding documentation for future team members"
+        ]
+      }
+    ]
+  },
+
+  "pitchTemplate": {
+    "heading": "The Shape Up Pitch Template",
+    "intro": "A good pitch answers fundamental questions about the work to be done. Here's the template we refined through dozens of pitches:",
+    "sections": [
+      {
+        "name": "Problem Statement",
+        "description": "Describe the specific user or business problem you're solving. Include context about why this matters now—what's changed that makes this a priority? Identify who's affected and how the problem impacts them."
+      },
+      {
+        "name": "Appetite",
+        "description": "Define how much time this problem is worth to the business. Be specific: \"4 weeks\" not \"a medium-sized project.\" Include team size and roles needed. Consider opportunity cost—what else could you build with this time?"
+      },
+      {
+        "name": "Solution Approach",
+        "description": "Provide broad strokes of how you'll solve the problem without detailed specifications. Outline the core user flow and key components needed. Include a high-level technical approach that demonstrates feasibility."
+      },
+      {
+        "name": "Rabbit Holes",
+        "description": "Explicitly identify complexity that could derail the project. List tempting features or optimizations you won't pursue. Define clear boundaries about what's out of scope. This section prevents scope creep during building."
+      },
+      {
+        "name": "Success Metrics",
+        "description": "Define how you'll know the solution worked. Include both user behavior metrics and business metrics. Set realistic baselines and target improvements."
+      }
+    ]
+  }
+}

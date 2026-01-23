@@ -13,7 +13,7 @@ interface SEOHeadProps {
 const SEOHead = ({
   title = "From Scrum to Shape Up: Real-World Insights for Distributed Teams",
   description = "Battle-tested insights for distributed teams transitioning from Scrum to Shape Up. Learn communication principles, bug management, and effective retrospectives from a PM who made the transition work.",
-  canonicalUrl = "https://scrum-to-shapeup.lovable.app",
+  canonicalUrl = "https://scrumtoshapeup.com",
   ogImage = "/og-image.png",
   author = "Anna Avetisyan",
   publishedDate = "2024-01-01",

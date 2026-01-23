@@ -2,6 +2,7 @@ import GuideSection from "./GuideSection";
 import ComparisonTable from "./ComparisonTable";
 import Blockquote from "./Blockquote";
 import SocialShare from "./SocialShare";
+import { site } from "@/lib/content";
 
 const GuideContent = () => {
   return (
@@ -9,13 +10,13 @@ const GuideContent = () => {
       {/* Hero Section */}
       <header id="introduction" className="mb-16 scroll-mt-8">
         <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
-          From Scrum to Shape Up: Real-World Insights for Distributed Teams
+          {site.title}
         </h1>
         <p className="text-xl md:text-2xl text-muted-foreground font-light mb-6">
-          A practical guide by Anna Avetisyan
+          {site.subtitle}
         </p>
         <p className="text-base text-foreground/70 border-l-2 border-primary/30 pl-4">
-          Battle-tested insights from the trenches by a PM who actually made the transition work
+          {site.tagline}
         </p>
       </header>
 

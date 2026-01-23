@@ -1,0 +1,30 @@
+{
+  "title": "From Scrum to Shape Up: Real-World Insights for Distributed Teams",
+  "subtitle": "A practical guide by Anna Avetisyan",
+  "tagline": "Battle-tested insights from the trenches by a PM who actually made the transition work",
+
+  "meta": {
+    "description": "A comprehensive guide for project managers transitioning their teams from Scrum to Shape Up methodology. Learn practical strategies, communication principles, and real-world insights for distributed teams.",
+    "keywords": [
+      "Shape Up",
+      "Scrum",
+      "Agile",
+      "Project Management",
+      "Distributed Teams",
+      "Remote Work",
+      "Product Development",
+      "Methodology Transition",
+      "Team Communication",
+      "Bug Management",
+      "Retrospectives",
+      "Modern Project Management",
+      "Basecamp",
+      "Product Development Cycle"
+    ]
+  },
+
+  "sidebar": {
+    "title": "PM Guide",
+    "subtitle": "From Scrum to Shape Up"
+  }
+}

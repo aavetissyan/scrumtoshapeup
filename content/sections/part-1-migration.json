@@ -1,0 +1,236 @@
+{
+  "id": "part-1-migration",
+  "title": "Part I: The Great Migration",
+  "subtitle": "Our Context-Specific Journey — Our transition from Scrum to Shape Up and what we learned.",
+
+  "whyChange": {
+    "heading": "Why We Considered Making a Change",
+    "paragraphs": [
+      "Before diving into our transition story, let me be clear: Scrum isn't broken. In fact, Scrum is an excellent approach, especially for new teams working together. It has clear, well-documented events that help teams develop habits, build collaboration culture, and create a deliverables mindset.",
+      "However, every methodology works best in specific contexts. Our situation had evolved to a point where Scrum's strengths weren't addressing our particular challenges."
+    ]
+  },
+
+  "ourContext": {
+    "heading": "Our Specific Context",
+    "challenges": [
+      {
+        "name": "The Product Reality",
+        "paragraphs": [
+          "We had a 3-year-old e-sports startup product with some success, but not the breakthrough we were aiming for. We were still searching for our market niche and defining our value proposition. This meant we needed to experiment frequently and avoid over-investing in unproven ideas."
+        ],
+        "challenge": "Traditional sprint commitments made it difficult to adjust course quickly when experiments didn't yield expected results."
+      },
+      {
+        "name": "The Distributed Team Challenge",
+        "intro": "Our team was spread across continents:",
+        "items": [
+          "Product owner and business team in the US",
+          "Tech team in Armenia",
+          "8-hour time difference",
+          "Cultural communication differences"
+        ],
+        "challenge": "Business context behind user stories often got lost in translation across different teams. The tech team understood what to build but not always why, which limited their ability to contribute to problem-solving."
+      },
+      {
+        "name": "The Scope Commitment Problem",
+        "paragraphs": [
+          "We encountered a fundamental issue: every Sprint in Scrum is essentially a mini-waterfall project.",
+          "Teams commit to specific scope based on initial estimations during sprint planning. When estimations prove inaccurate—which happens frequently in complex work—teams face a difficult choice: cut scope, extend timelines, or accumulate technical debt."
+        ],
+        "cycle": [
+          "Grooming meetings with story point estimates",
+          "Sprint planning with detailed acceptance criteria",
+          "Commitment to exact scope",
+          "Stress when reality didn't match estimates",
+          "Scope negotiations or deadline pressure"
+        ],
+        "challenge": "We needed flexibility to discover better solutions during implementation, not just execute predetermined requirements."
+      },
+      {
+        "name": "The Planning Overhead",
+        "items": [
+          "Quarterly planning sessions that became obsolete within weeks",
+          "Massive backlog (300+ items) requiring constant grooming",
+          "Stakeholder requests interrupting sprint focus"
+        ],
+        "challenge": "Much of our process time wasn't adding real value—we were maintaining plans that quickly became outdated and grooming backlogs we'd never reach."
+      }
+    ]
+  },
+
+  "whyShapeUp": {
+    "heading": "Why Shape Up Matched Our Needs",
+    "intro": "After discovering Shape Up through Ryan Singer's free book, we realized it addressed our specific pain points:",
+    "reasons": [
+      {
+        "name": "Experimentation-Friendly Approach",
+        "description": "Shape Up asks \"How much time is this worth?\" instead of \"How long will this take?\"",
+        "need": "Limit investment in unproven ideas",
+        "solution": "Appetite setting with circuit breakers—when you hit your time budget, you stop and evaluate"
+      },
+      {
+        "name": "Better Distributed Collaboration",
+        "need": "Keep business context intact across different teams",
+        "solution": "Shaper teams with tech representation + comprehensive pitch documents that preserve context"
+      },
+      {
+        "name": "Scope Flexibility Within Time Constraints",
+        "need": "Freedom to discover better solutions during implementation",
+        "solution": "Fixed time, flexible scope approach—teams can adapt the solution to stay within appetite"
+      },
+      {
+        "name": "Reduced Planning Overhead",
+        "need": "Less ceremony, more building",
+        "solution": "6-week cycles with minimal meetings, no backlog maintenance"
+      },
+      {
+        "name": "Strategic Decision Making",
+        "need": "Better stakeholder request management",
+        "solution": "Betting table process—ideas compete fresh each cycle based on current priorities"
+      }
+    ]
+  },
+
+  "whenScrumMakesSense": {
+    "heading": "When Scrum Still Makes Sense",
+    "items": [
+      "New teams need structure to develop collaboration habits",
+      "Fixed scope requirements exist (regulatory, contractual)",
+      "Regular delivery rhythm is more important than optimal solutions",
+      "Client services where external stakeholders expect sprint-based updates",
+      "Maintenance-heavy work with lots of small, predictable tasks"
+    ]
+  },
+
+  "realProblem": {
+    "heading": "The Real Problem Isn't Scrum — It's Rigid Implementation",
+    "paragraphs": [
+      "Many teams experience \"Scrum fatigue\" not because the methodology is fundamentally flawed, but because it's often implemented dogmatically without understanding the principles behind each practice.",
+      "Some Scrum Masters apply rules strictly without considering team needs, or discourage team members from participating in product thinking. This creates the \"heavy process\" feeling that gives Scrum a bad reputation.",
+      "The solution isn't necessarily switching methodologies—it's being thoughtful about how you implement any framework."
+    ]
+  },
+
+  "transitionPhilosophy": {
+    "heading": "Our Transition Philosophy",
+    "intro": "We didn't abandon everything from Scrum. We kept:",
+    "keptItems": [
+      "Daily standups during the transition phase with a shifted focus for solutions discussion",
+      "Retrospectives (improved with Lightning Jam method)",
+      "Demos and stakeholder reviews",
+      "JIRA for task management"
+    ],
+    "keyInsight": "We adapted the methodology to our context rather than forcing our context to fit the methodology."
+  },
+
+  "transitionStory": {
+    "heading": "Our Real-World Transition Story",
+    "changes": {
+      "heading": "What We Changed",
+      "sections": [
+        {
+          "name": "Team Structure Changes",
+          "items": [
+            "Created a \"Shaper\" team: Product Owner + CTO + UX Designer",
+            "Defined \"Builder\" teams: Dynamic groups formed per project",
+            "Eliminated separate \"tech team OKRs\": Everyone works toward product goals"
+          ]
+        },
+        {
+          "name": "Planning Transformation",
+          "items": [
+            "Replaced grooming sessions with shaping sessions",
+            "Introduced 4-week cycles with 1-week cool-down (shorter than Shape Up's standard 6+2)",
+            "Created betting table meetings for cycle decision-making"
+          ]
+        },
+        {
+          "name": "Tool Adaptations",
+          "items": [
+            "JIRA for building phase: One Epic per shaped project",
+            "Slite for pitch documentation",
+            "Slack for idea collection and async coordination",
+            "Removed story points, focused on appetite tracking"
+          ]
+        },
+        {
+          "name": "Mindset Shifts",
+          "items": [
+            "From \"deliver features\" to \"solve problems\"",
+            "From \"estimate accurately\" to \"work within appetite\"",
+            "From \"commit to scope\" to \"commit to time\"",
+            "From \"maintain backlog\" to \"bet fresh each cycle\""
+          ]
+        }
+      ]
+    },
+    "results": {
+      "heading": "Results After Our First Cycle",
+      "sections": [
+        {
+          "name": "Team Dynamics",
+          "items": [
+            "Developers engaged more deeply in problem-solving",
+            "Eliminated estimation debates and scope negotiations",
+            "Initial stress from increased responsibility for product decisions and uncertainty about newfound freedom"
+          ]
+        },
+        {
+          "name": "Stakeholder Relationships",
+          "items": [
+            "Business started thinking in problems worth solving",
+            "Strategic conversations about value replaced tactical feature requests",
+            "Clear expectations about delivery timeframes"
+          ]
+        },
+        {
+          "name": "Product Outcomes",
+          "items": [
+            "Shipped meaningful solutions instead of feature checklists",
+            "Quality improved through iterative problem-solving",
+            "Appetite boundaries prevented scope creep"
+          ]
+        }
+      ]
+    }
+  },
+
+  "decisionFramework": {
+    "heading": "Decision Framework: Which Methodology Fits Your Situation?",
+    "scrum": {
+      "heading": "Choose Scrum When You Have:",
+      "items": [
+        "New teams needing structured collaboration",
+        "Fixed scope requirements (regulatory/contractual)",
+        "Client services with sprint-based expectations",
+        "Maintenance-heavy work with predictable tasks",
+        "Stakeholders preferring shorter feedback cycles"
+      ]
+    },
+    "shapeUp": {
+      "heading": "Choose Shape Up When You Have:",
+      "items": [
+        "Experienced teams comfortable with ambiguity",
+        "Product development requiring creative problem-solving",
+        "Need for learning over predictability",
+        "Distributed teams requiring async collaboration",
+        "Stakeholder buy-in for experimental approaches"
+      ]
+    },
+    "keyInsight": "Scrum optimizes for predictability. Shape Up optimizes for outcomes. Both can work excellently. The question is which matches your team's current context and challenges."
+  },
+
+  "methodologyComparison": {
+    "heading": "Methodology Comparison",
+    "rows": [
+      { "aspect": "Time Horizon", "scrum": "2-week sprints", "shapeUp": "4-6 week cycles", "whyMatters": "Longer periods enable deep work" },
+      { "aspect": "Commitment Type", "scrum": "Scope commitment", "shapeUp": "Time commitment", "whyMatters": "Time limits eliminate scope negotiation" },
+      { "aspect": "Planning Frequency", "scrum": "Every 2 weeks", "shapeUp": "Every 4-6 weeks", "whyMatters": "Less overhead, more building" },
+      { "aspect": "Estimation Method", "scrum": "Story points/hours", "shapeUp": "Appetite (time budget)", "whyMatters": "Appetite drives creativity within constraints" },
+      { "aspect": "Scope Management", "scrum": "Fixed per sprint", "shapeUp": "Flexible within appetite", "whyMatters": "Teams can adapt solutions" },
+      { "aspect": "Team Formation", "scrum": "Stable scrum teams", "shapeUp": "Dynamic project teams", "whyMatters": "Right-sized teams per problem" },
+      { "aspect": "Backlog Management", "scrum": "Maintained backlog", "shapeUp": "No backlog", "whyMatters": "Forces real prioritization" }
+    ]
+  }
+}

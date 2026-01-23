@@ -1,0 +1,109 @@
+{
+  "id": "shape-up-101",
+  "title": "Shape Up 101: What You Need to Know",
+  "subtitle": "If you're unfamiliar with Shape Up, here's what you need to understand before reading about our experience.",
+
+  "whatIsShapeUp": {
+    "heading": "What IS Shape Up?",
+    "paragraphs": [
+      "Shape Up is a product development methodology created by Ryan Singer and the team at Basecamp. They developed it after years of struggling with traditional approaches and published it as a free book in 2019.",
+      "The core philosophy: Instead of asking \"How long will this take?\" ask \"How much time is this worth?\"",
+      "Think of it as budget-based planning. Traditional methods try to estimate the cost of a predefined scope. Shape Up sets a time budget and asks what's the best solution we can create within that constraint."
+    ]
+  },
+
+  "keyConcepts": {
+    "heading": "Key Shape Up Concepts",
+    "concepts": [
+      {
+        "name": "Appetite",
+        "description": "Appetite = How much time you're willing to spend on something, not how much time you think it will take.",
+        "comparison": {
+          "traditional": "This feature will probably take 4 sprints",
+          "shapeUp": "This feature is worth 6 weeks of our time, maximum"
+        },
+        "note": "When you hit your appetite limit, you stop. No extensions. This forces creative problem-solving within constraints."
+      },
+      {
+        "name": "Cycles",
+        "description": "Shape Up works in 6-week cycles (not 2-week sprints). Each cycle has:",
+        "items": [
+          "6 weeks of building (uninterrupted work time)",
+          "2 weeks of cool-down (bug fixes, exploration, planning)"
+        ]
+      },
+      {
+        "name": "Shaping vs Building",
+        "shaping": "Figuring out what problem to solve and roughly how (done by senior team members who understand both business and technical constraints)",
+        "building": "Actually implementing the solution (done by the development team)",
+        "note": "These happen separately. While one team builds, shapers prepare options for the next cycle."
+      },
+      {
+        "name": "The Betting Table",
+        "description": "Every 6 weeks, senior stakeholders meet to decide:",
+        "items": [
+          "Which shaped work gets built next",
+          "Which teams work on what",
+          "What gets delayed or dropped"
+        ],
+        "note": "It's called \"betting\" because you're placing bets on which problems are worth solving now."
+      },
+      {
+        "name": "Circuit Breaker",
+        "description": "A hard time limit that prevents projects from dragging on forever. When you hit your appetite, you stop. This prevents the \"90% done for 6 months\" problem."
+      },
+      {
+        "name": "No Backlogs",
+        "description": "Shape Up doesn't maintain traditional product backlogs. Ideas compete fresh each cycle. If something isn't important enough to shape and bet on this cycle, it waits."
+      }
+    ]
+  },
+
+  "comparisonTable": {
+    "heading": "How Shape Up Differs from Scrum",
+    "rows": [
+      { "aspect": "Time Commitment", "scrum": "Estimate how long work takes", "shapeUp": "Decide how long work is worth" },
+      { "aspect": "Planning Cycle", "scrum": "2-week sprints, ongoing grooming", "shapeUp": "6-week cycles, shaped in advance" },
+      { "aspect": "Scope Management", "scrum": "Fixed scope per sprint", "shapeUp": "Flexible scope within appetite" },
+      { "aspect": "Backlog", "scrum": "Maintained product backlog", "shapeUp": "No backlog, fresh betting" },
+      { "aspect": "Team Structure", "scrum": "Stable scrum teams", "shapeUp": "Dynamic teams per project" },
+      { "aspect": "Progress Tracking", "scrum": "Velocity, burndowns, story points", "shapeUp": "Hill charts, appetite remaining" },
+      { "aspect": "Meetings", "scrum": "Daily standups, planning, retros", "shapeUp": "Minimal meetings, async updates" }
+    ]
+  },
+
+  "commonProblems": {
+    "heading": "Common Problems with Traditional Approaches",
+    "intro": "Most teams experience these issues:",
+    "problems": [
+      {
+        "name": "The Estimation Problem",
+        "description": "We pretend we can accurately estimate complex, creative work. These estimates are frequently wrong, leading to stress and broken commitments."
+      },
+      {
+        "name": "The Backlog Problem",
+        "description": "Product backlogs grow infinitely. They become a dumping ground for ideas that never get implemented, yet the team keeps working on what actually matters regardless of what's in the backlog."
+      },
+      {
+        "name": "The Sprint Problem",
+        "description": "Two-week sprints can force teams to artificially break down meaningful work just to fit the time constraint, rather than letting teams deliver complete, coherent solutions."
+      },
+      {
+        "name": "The Alignment Problem",
+        "description": "Development teams often execute well within their sprints, but lack organizational alignment. Teams know what to build but not why, leading to feature factory mode rather than problem-solving mode."
+      }
+    ]
+  },
+
+  "whatShapeUpSolves": {
+    "heading": "What Shape Up Aims to Solve",
+    "intro": "Shape Up addresses these problems by:",
+    "items": [
+      "Giving teams uninterrupted time for deep work",
+      "Setting clear boundaries so work doesn't drag on",
+      "Eliminating estimation guesswork by setting appetite upfront",
+      "Focusing on outcomes rather than outputs",
+      "Reducing meetings through asynchronous work"
+    ]
+  }
+}
