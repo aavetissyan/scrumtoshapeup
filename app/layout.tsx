@@ -57,7 +57,6 @@ export const metadata: Metadata = {
     url: "https://scrumtoshapeup.com",
     siteName: "From Scrum to Shape Up",
     locale: "en_US",
-    authors: ["Anna Avetissyan"],
   },
   twitter: {
     card: "summary_large_image",
