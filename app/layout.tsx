@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Providers } from "./providers";
 import { StructuredData } from "./structured-data";
 import { FontLinks } from "./font-links";
+import { MixpanelScript } from "./mixpanel";
 import "../src/index.css";
 
 const inter = Inter({
@@ -28,10 +29,10 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "From Scrum to Shape Up: Real-World Insights for Distributed Teams",
+  title: "From Scrum to Shape Up: The Modern Project Manager's Guide",
   description:
-    "Battle-tested insights for distributed teams transitioning from Scrum to Shape Up. Learn communication principles, bug management, and effective retrospectives from a PM who made the transition work.",
-  authors: [{ name: "Anna Avetisyan", url: "https://www.linkedin.com/in/annaav/" }],
+    "A comprehensive guide for project managers transitioning their teams from Scrum to Shape Up methodology. Learn practical strategies, communication principles, and real-world insights for distributed teams.",
+  authors: [{ name: "Anna Avetissyan", url: "https://www.linkedin.com/in/annaav/" }],
   keywords: [
     "Shape Up",
     "Scrum",
@@ -44,26 +45,26 @@ export const metadata: Metadata = {
     "Team Communication",
     "Bug Management",
     "Retrospectives",
+    "Modern Project Management",
+    "Basecamp",
+    "Product Development Cycle",
   ],
   openGraph: {
-    type: "article",
-    title: "From Scrum to Shape Up: Real-World Insights for Distributed Teams",
+    type: "website",
+    title: "From Scrum to Shape Up: The Modern Project Manager's Guide",
     description:
-      "Battle-tested insights for distributed teams transitioning from Scrum to Shape Up. Learn communication principles, bug management, and effective retrospectives from a PM who made the transition work.",
-    url: "https://scrum-to-shapeup.lovable.app",
+      "A comprehensive guide for project managers transitioning their teams from Scrum to Shape Up methodology. Learn practical strategies for distributed teams.",
+    url: "https://scrumtoshapeup.com",
     siteName: "From Scrum to Shape Up",
     locale: "en_US",
-    authors: ["Anna Avetisyan"],
-    publishedTime: "2024-01-01",
-    modifiedTime: new Date().toISOString().split("T")[0],
-    section: "Project Management",
-    tags: ["Shape Up", "Scrum", "Agile"],
+    authors: ["Anna Avetissyan"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "From Scrum to Shape Up: Real-World Insights for Distributed Teams",
+    title: "From Scrum to Shape Up: The Modern Project Manager's Guide",
     description:
-      "Battle-tested insights for distributed teams transitioning from Scrum to Shape Up. Learn communication principles, bug management, and effective retrospectives from a PM who made the transition work.",
+      "A comprehensive guide for project managers transitioning their teams from Scrum to Shape Up methodology.",
+    creator: "@annaav",
   },
   robots: {
     index: true,
@@ -91,6 +92,7 @@ export default function RootLayout({
         <FontLinks />
       </head>
       <body className={`${inter.variable} ${lora.variable} ${spaceMono.variable} font-sans antialiased`}>
+        <MixpanelScript />
         <StructuredData />
         <Providers>
           <TooltipProvider>
