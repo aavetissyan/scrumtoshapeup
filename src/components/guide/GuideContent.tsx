@@ -2,6 +2,7 @@ import GuideSection from "./GuideSection";
 import ComparisonTable from "./ComparisonTable";
 import Blockquote from "./Blockquote";
 import SocialShare from "./SocialShare";
+import SupportCallout from "./SupportCallout";
 import { site } from "@/lib/content";
 
 const GuideContent = () => {
@@ -877,6 +878,8 @@ const GuideContent = () => {
           Good luck on your journey.
         </p>
       </GuideSection>
+
+      <SupportCallout />
 
       <SocialShare />
     </article>

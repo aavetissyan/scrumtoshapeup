@@ -164,8 +164,8 @@
   }
 
   .prose-guide p {
-    @apply text-base mb-4 text-foreground/90;
-    line-height: 1.75;
+    @apply text-lg mb-4 text-foreground/90;
+    line-height: 1.8;
   }
 
   .prose-guide ul,
@@ -174,8 +174,8 @@
   }
 
   .prose-guide li {
-    @apply text-foreground/90;
-    line-height: 1.65;
+    @apply text-foreground/90 text-lg;
+    line-height: 1.75;
   }
 
   .prose-guide blockquote {
