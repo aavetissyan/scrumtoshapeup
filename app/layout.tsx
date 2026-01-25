@@ -57,6 +57,14 @@ export const metadata: Metadata = {
     url: "https://scrumtoshapeup.com",
     siteName: "From Scrum to Shape Up",
     locale: "en_US",
+    images: [
+      {
+        url: "https://scrumtoshapeup.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "From Scrum to Shape Up - A practical guide for distributed teams",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -64,6 +72,7 @@ export const metadata: Metadata = {
     description:
       "A comprehensive guide for project managers transitioning their teams from Scrum to Shape Up methodology.",
     creator: "@annaav",
+    images: ["https://scrumtoshapeup.com/og-image.png"],
   },
   robots: {
     index: true,
