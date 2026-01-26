@@ -109,9 +109,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <FontLinks />
+        <MixpanelScript />
       </head>
       <body className={`${inter.variable} ${lora.variable} ${spaceMono.variable} font-sans antialiased`}>
-        <MixpanelScript />
         <StructuredData />
         <Providers>
           <TooltipProvider>
