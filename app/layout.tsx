@@ -7,6 +7,7 @@ import { Providers } from "./providers";
 import { StructuredData } from "./structured-data";
 import { FontLinks } from "./font-links";
 import { MixpanelScript } from "./mixpanel";
+import { GoogleAnalytics } from "./google-analytics";
 import "../src/index.css";
 
 const inter = Inter({
@@ -109,6 +110,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <FontLinks />
+        <GoogleAnalytics />
         <MixpanelScript />
       </head>
       <body className={`${inter.variable} ${lora.variable} ${spaceMono.variable} font-sans antialiased`}>
