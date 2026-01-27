@@ -32,7 +32,7 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
   title: "From Scrum to Shape Up: The Modern Project Manager's Guide",
   description:
-    "A comprehensive guide for project managers transitioning their teams from Scrum to Shape Up methodology. Learn practical strategies, communication principles, and real-world insights for distributed teams.",
+    "A practical guide to transitioning from Scrum to Shape Up. Real-world insights on methodology change, distributed team communication, and bug management from an 8-year PM veteran.",
   authors: [{ name: "Anna Avetisyan", url: "https://www.linkedin.com/in/annaav/" }],
   icons: {
     icon: [
@@ -46,26 +46,22 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   keywords: [
-    "Shape Up",
-    "Scrum",
-    "Agile",
-    "Project Management",
-    "Distributed Teams",
-    "Remote Work",
-    "Product Development",
-    "Methodology Transition",
-    "Team Communication",
-    "Bug Management",
-    "Retrospectives",
-    "Modern Project Management",
-    "Basecamp",
-    "Product Development Cycle",
+    "scrum to shape up",
+    "shape up transition",
+    "shape up implementation",
+    "agile transformation",
+    "shape up vs scrum",
+    "distributed team management",
+    "shape up methodology",
   ],
+  alternates: {
+    canonical: "https://scrumtoshapeup.com",
+  },
   openGraph: {
-    type: "website",
+    type: "article",
     title: "From Scrum to Shape Up: The Modern Project Manager's Guide",
     description:
-      "A comprehensive guide for project managers transitioning their teams from Scrum to Shape Up methodology. Learn practical strategies for distributed teams.",
+      "A practical guide to transitioning from Scrum to Shape Up. Real-world insights on methodology change, distributed team communication, and bug management from an 8-year PM veteran.",
     url: "https://scrumtoshapeup.com",
     siteName: "From Scrum to Shape Up",
     locale: "en_US",
@@ -82,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "From Scrum to Shape Up: The Modern Project Manager's Guide",
     description:
-      "A comprehensive guide for project managers transitioning their teams from Scrum to Shape Up methodology.",
+      "A practical guide to transitioning from Scrum to Shape Up. Real-world insights on methodology change, distributed team communication, and bug management from an 8-year PM veteran.",
     creator: "@annaav",
     images: ["https://scrumtoshapeup.com/og-image.png"],
   },

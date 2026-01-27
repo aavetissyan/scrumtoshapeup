@@ -2,9 +2,9 @@ export function StructuredData() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "From Scrum to Shape Up: Real-World Insights for Distributed Teams",
+    headline: "From Scrum to Shape Up: The Modern Project Manager's Guide",
     description:
-      "Battle-tested insights for distributed teams transitioning from Scrum to Shape Up. Learn communication principles, bug management, and effective retrospectives from a PM who made the transition work.",
+      "A practical guide to transitioning from Scrum to Shape Up. Real-world insights on methodology change, distributed team communication, and bug management from an 8-year PM veteran.",
     author: {
       "@type": "Person",
       name: "Anna Avetisyan",
@@ -14,25 +14,22 @@ export function StructuredData() {
       "@type": "Person",
       name: "Anna Avetisyan",
     },
-    datePublished: "2024-01-01",
-    dateModified: new Date().toISOString().split("T")[0],
+    datePublished: "2026-01-23",
+    dateModified: "2026-01-23",
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": "https://scrumtoshapeup.com",
     },
+    image: "https://scrumtoshapeup.com/og-image.png",
     articleSection: "Project Management",
     keywords: [
-      "Shape Up",
-      "Scrum",
-      "Agile",
-      "Project Management",
-      "Distributed Teams",
-      "Remote Work",
-      "Product Development",
-      "Methodology Transition",
-      "Team Communication",
-      "Bug Management",
-      "Retrospectives",
+      "scrum to shape up",
+      "shape up transition",
+      "shape up implementation",
+      "agile transformation",
+      "shape up vs scrum",
+      "distributed team management",
+      "shape up methodology",
     ],
   };
 
