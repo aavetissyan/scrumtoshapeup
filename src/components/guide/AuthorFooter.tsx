@@ -2,8 +2,16 @@
 
 import { Heart, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { trackExternalLink, trackSupportClick } from "@/hooks/use-analytics";
+import {
+  PERSONAL_SITE_URL,
+  trackExternalLink,
+  trackPersonalSiteClick,
+  trackSupportClick,
+} from "@/hooks/use-analytics";
 import { author } from "@/lib/content";
+
+const personalSiteLinkClassName =
+  "underline-offset-2 hover:underline hover:text-foreground transition-colors";
 
 const AuthorFooter = () => {
   return (
@@ -16,7 +24,16 @@ const AuthorFooter = () => {
               {author.bio.title}
             </h3>
             <p className="text-foreground/80 mb-4 leading-relaxed">
-              <strong>{author.name}</strong> {author.bio.paragraph1.replace(`${author.name} `, '')}
+              <a
+                href={author.website ?? PERSONAL_SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackPersonalSiteClick("about")}
+                className={`font-bold text-foreground ${personalSiteLinkClassName}`}
+              >
+                {author.name}
+              </a>{" "}
+              {author.bio.paragraph1.replace(`${author.name} `, "")}
             </p>
             <p className="text-muted-foreground text-sm leading-relaxed">
               {author.bio.paragraph2}
@@ -64,8 +81,19 @@ const AuthorFooter = () => {
 
         {/* Copyright */}
         <div className="mt-12 pt-8 border-t border-border/30 text-center text-sm text-muted-foreground">
-          <p className="flex items-center justify-center gap-1">
-            {author.footer.madeWith} <Heart className="w-3 h-3 text-destructive" /> {author.footer.byLine}
+          <p className="flex items-center justify-center gap-1 flex-wrap">
+            {author.footer.madeWith}{" "}
+            <Heart className="w-3 h-3 text-destructive" />{" "}
+            {author.footer.byPrefix}{" "}
+            <a
+              href={author.website ?? PERSONAL_SITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackPersonalSiteClick("footer")}
+              className={personalSiteLinkClassName}
+            >
+              {author.name}
+            </a>
           </p>
           <p className="mt-2">© {new Date().getFullYear()} {author.footer.copyright}</p>
         </div>

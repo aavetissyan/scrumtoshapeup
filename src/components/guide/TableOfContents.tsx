@@ -4,7 +4,11 @@ import { useState, useEffect } from "react";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { trackTocClick } from "@/hooks/use-analytics";
+import {
+  PERSONAL_SITE_URL,
+  trackPersonalSiteClick,
+  trackTocClick,
+} from "@/hooks/use-analytics";
 import { site, author } from "@/lib/content";
 
 interface Section {
@@ -137,7 +141,16 @@ const TableOfContents = ({ sections, activeSection }: TableOfContentsProps) => {
 
           {/* Footer */}
           <div className="p-4 border-t border-sidebar-border text-xs text-sidebar-foreground/50">
-            By {author.name}
+            By{" "}
+            <a
+              href={author.website ?? PERSONAL_SITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackPersonalSiteClick("toc")}
+              className="underline-offset-2 hover:underline hover:text-sidebar-foreground transition-colors"
+            >
+              {author.name}
+            </a>
           </div>
         </div>
       </aside>

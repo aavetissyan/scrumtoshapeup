@@ -1,5 +1,6 @@
 {
   "name": "Anna Avetisyan",
+  "website": "https://annaavetisyan.me",
   "linkedIn": "https://www.linkedin.com/in/annaav/",
   "email": "aavetissyan@gmail.com",
   "twitter": "@annaav",
@@ -12,7 +13,7 @@
 
   "footer": {
     "madeWith": "Made with",
-    "byLine": "by Anna Avetisyan",
+    "byPrefix": "by",
     "copyright": "All rights reserved."
   },
 
