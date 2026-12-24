@@ -1,5 +1,11 @@
 import { useEffect, useCallback, useRef } from "react";
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 // Analytics event types
 type AnalyticsEvent = {
   event: string;
@@ -9,26 +15,23 @@ type AnalyticsEvent = {
   metadata?: Record<string, any>;
 };
 
-// Simple analytics tracker that logs events (replace with your analytics provider)
+const PERSONAL_SITE_URL = "https://annaavetisyan.me";
+
+// Simple analytics tracker that logs events and forwards to GA4 when available
 const trackEvent = (eventData: AnalyticsEvent) => {
   // Log to console in development
-  console.log("[Analytics]", eventData);
-  
-  // Integration point for analytics providers:
-  // Google Analytics 4:
-  // if (typeof gtag !== 'undefined') {
-  //   gtag('event', eventData.event, {
-  //     event_category: eventData.category,
-  //     event_label: eventData.label,
-  //     value: eventData.value,
-  //     ...eventData.metadata
-  //   });
-  // }
-  
-  // Plausible:
-  // if (typeof plausible !== 'undefined') {
-  //   plausible(eventData.event, { props: eventData.metadata });
-  // }
+  if (process.env.NODE_ENV === "development") {
+    console.log("[Analytics]", eventData);
+  }
+
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("event", eventData.event, {
+      event_category: eventData.category,
+      event_label: eventData.label,
+      value: eventData.value,
+      ...eventData.metadata,
+    });
+  }
 };
 
 // Track page views
@@ -181,3 +184,19 @@ export const trackSupportClick = () => {
     label: "Support Guide",
   });
 };
+
+// Track clicks to Anna's personal site
+export const trackPersonalSiteClick = (location: string) => {
+  trackEvent({
+    event: "personal_site_click",
+    category: "Outbound",
+    label: "Personal Site",
+    metadata: {
+      link_url: PERSONAL_SITE_URL,
+      location,
+      source_site: "scrumtoshapeup",
+    },
+  });
+};
+
+export { PERSONAL_SITE_URL };

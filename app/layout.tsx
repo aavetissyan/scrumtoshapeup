@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   title: "From Scrum to Shape Up: The Modern Project Manager's Guide",
   description:
     "A practical guide to transitioning from Scrum to Shape Up. Real-world insights on methodology change, distributed team communication, and bug management from an 8-year PM veteran.",
-  authors: [{ name: "Anna Avetisyan", url: "https://www.linkedin.com/in/annaav/" }],
+  authors: [{ name: "Anna Avetisyan", url: "https://annaavetisyan.me" }],
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
