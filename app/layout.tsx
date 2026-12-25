@@ -9,7 +9,15 @@ import { GoogleAnalytics } from "./google-analytics";
 import { buildOverviewMetadata } from "@/lib/seo";
 import "../src/index.css";
 
-export const metadata: Metadata = buildOverviewMetadata();
+export const metadata: Metadata = {
+  ...buildOverviewMetadata(),
+  verification: {
+    google: "HsLDvCoGLD7tJqrq3K9CrwoRCZoB6i11T9-1EglpYz0",
+    other: {
+      "msvalidate.01": "3B6E72BDA8376CCBFCA34B4CED1FC405",
+    },
+  },
+};
 
 export const viewport: Viewport = {
   width: "device-width",

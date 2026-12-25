@@ -128,16 +128,18 @@ const TableOfContents = ({
 
   return (
     <>
-      <Button
-        variant="outline"
-        size="icon"
-        className="fixed top-4 left-4 z-50 lg:hidden bg-card shadow-lg"
-        onClick={() => setIsMobileOpen(!isMobileOpen)}
-        aria-label={isMobileOpen ? "Close table of contents" : "Open table of contents"}
-        aria-expanded={isMobileOpen}
-      >
-        {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-      </Button>
+      {!isMobileOpen && (
+        <Button
+          variant="outline"
+          size="icon"
+          className="fixed top-4 left-4 z-50 lg:hidden bg-card shadow-lg"
+          onClick={() => setIsMobileOpen(true)}
+          aria-label="Open table of contents"
+          aria-expanded={false}
+        >
+          <Menu className="w-5 h-5" />
+        </Button>
+      )}
 
       <aside
         className={cn(
@@ -147,13 +149,24 @@ const TableOfContents = ({
         aria-label="Guide navigation"
       >
         <div className="flex flex-col h-full">
-          <div className="p-6 border-b border-sidebar-border">
-            <p className="font-display text-lg font-semibold text-sidebar-foreground">
-              {site.sidebar.title}
-            </p>
-            <p className="text-xs text-sidebar-foreground/75 mt-1">
-              {site.sidebar.subtitle}
-            </p>
+          <div className="p-6 border-b border-sidebar-border flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="font-display text-lg font-semibold text-sidebar-foreground">
+                {site.sidebar.title}
+              </p>
+              <p className="text-xs text-sidebar-foreground/75 mt-1">
+                {site.sidebar.subtitle}
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              size="icon"
+              className="lg:hidden shrink-0"
+              onClick={closeMobile}
+              aria-label="Close table of contents"
+            >
+              <X className="w-5 h-5" />
+            </Button>
           </div>
 
           <nav className="flex-1 overflow-y-auto p-4 space-y-1">
