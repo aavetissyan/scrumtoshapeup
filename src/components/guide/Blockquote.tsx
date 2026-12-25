@@ -10,7 +10,7 @@ const Blockquote = ({ quote, author, source }: BlockquoteProps) => {
       <p className="text-lg italic text-foreground/80 mb-2">&ldquo;{quote}&rdquo;</p>
       {(author || source) && (
         <footer className="text-sm text-muted-foreground">
-          {author && <span className="font-medium">— {author}</span>}
+          {author && <span className="font-medium">- {author}</span>}
           {source && <span>, {source}</span>}
         </footer>
       )}

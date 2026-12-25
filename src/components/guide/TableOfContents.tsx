@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
   PERSONAL_SITE_URL,
-  trackPersonalSiteClick,
+  trackAuthorSiteClick,
   trackTocClick,
 } from "@/hooks/use-analytics";
 import { site, author } from "@/lib/content";
@@ -14,6 +15,7 @@ import { site, author } from "@/lib/content";
 interface Section {
   id: string;
   title: string;
+  href: string;
   level: number;
   children?: Section[];
 }
@@ -21,13 +23,28 @@ interface Section {
 interface TableOfContentsProps {
   sections: Section[];
   activeSection: string;
+  activeChapterSlug?: string | null;
 }
 
-const TableOfContents = ({ sections, activeSection }: TableOfContentsProps) => {
-  const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set());
+const TableOfContents = ({
+  sections,
+  activeSection,
+  activeChapterSlug = null,
+}: TableOfContentsProps) => {
+  const [expandedSections, setExpandedSections] = useState<Set<string>>(
+    () => new Set(activeChapterSlug ? [activeChapterSlug] : [])
+  );
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
-  // Auto-expand parent sections when active section changes
+  useEffect(() => {
+    if (!activeChapterSlug) return;
+    setExpandedSections((prev) => {
+      const next = new Set(prev);
+      next.add(activeChapterSlug);
+      return next;
+    });
+  }, [activeChapterSlug]);
+
   useEffect(() => {
     setExpandedSections((prevExpanded) => {
       const newExpanded = new Set(prevExpanded);
@@ -38,62 +55,67 @@ const TableOfContents = ({ sections, activeSection }: TableOfContentsProps) => {
       });
       return newExpanded;
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeSection]);
+  }, [activeSection, sections]);
 
   const toggleSection = (sectionId: string) => {
-    const newExpanded = new Set(expandedSections);
-    if (newExpanded.has(sectionId)) {
-      newExpanded.delete(sectionId);
-    } else {
-      newExpanded.add(sectionId);
-    }
-    setExpandedSections(newExpanded);
+    setExpandedSections((prev) => {
+      const next = new Set(prev);
+      if (next.has(sectionId)) {
+        next.delete(sectionId);
+      } else {
+        next.add(sectionId);
+      }
+      return next;
+    });
   };
 
-  const scrollToSection = (id: string, title: string) => {
-    trackTocClick(title);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-      setIsMobileOpen(false);
-    }
-  };
+  const closeMobile = () => setIsMobileOpen(false);
 
   const renderSection = (section: Section, depth: number = 0) => {
-    const isActive = activeSection === section.id;
+    const isActive =
+      activeSection === section.id || activeChapterSlug === section.id;
     const isExpanded = expandedSections.has(section.id);
-    const hasChildren = section.children && section.children.length > 0;
+    const hasChildren = Boolean(section.children && section.children.length > 0);
 
     return (
       <div key={section.id}>
-        <button
-          onClick={() => {
-            if (hasChildren) {
-              toggleSection(section.id);
-            }
-            scrollToSection(section.id, section.title);
-          }}
+        <div
           className={cn(
-            "w-full text-left py-2 px-3 rounded-md text-sm transition-all duration-200 flex items-center gap-2 group",
+            "w-full py-2 px-3 rounded-md text-sm transition-all duration-200 flex items-center gap-2 group",
             depth > 0 && "ml-4",
             isActive
               ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
-              : "text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/50"
+              : "text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent/50"
           )}
         >
-          {hasChildren && (
-            <span className="w-4 h-4 flex items-center justify-center">
+          {hasChildren ? (
+            <button
+              type="button"
+              aria-expanded={isExpanded}
+              aria-label={isExpanded ? `Collapse ${section.title}` : `Expand ${section.title}`}
+              onClick={() => toggleSection(section.id)}
+              className="w-4 h-4 flex items-center justify-center shrink-0"
+            >
               {isExpanded ? (
                 <ChevronDown className="w-3 h-3" />
               ) : (
                 <ChevronRight className="w-3 h-3" />
               )}
-            </span>
+            </button>
+          ) : (
+            <span className="w-4 shrink-0" />
           )}
-          {!hasChildren && <span className="w-4" />}
-          <span className="truncate">{section.title}</span>
-        </button>
+          <Link
+            href={section.href}
+            onClick={() => {
+              trackTocClick(section.title);
+              closeMobile();
+            }}
+            className="truncate flex-1 text-left"
+          >
+            {section.title}
+          </Link>
+        </div>
 
         {hasChildren && isExpanded && (
           <div className="mt-1">
@@ -106,47 +128,45 @@ const TableOfContents = ({ sections, activeSection }: TableOfContentsProps) => {
 
   return (
     <>
-      {/* Mobile Toggle Button */}
       <Button
         variant="outline"
         size="icon"
         className="fixed top-4 left-4 z-50 lg:hidden bg-card shadow-lg"
         onClick={() => setIsMobileOpen(!isMobileOpen)}
+        aria-label={isMobileOpen ? "Close table of contents" : "Open table of contents"}
+        aria-expanded={isMobileOpen}
       >
         {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
       </Button>
 
-      {/* Sidebar */}
       <aside
         className={cn(
           "fixed top-0 left-0 h-full w-72 bg-sidebar border-r border-sidebar-border z-40 transition-transform duration-300 lg:translate-x-0",
           isMobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
+        aria-label="Guide navigation"
       >
         <div className="flex flex-col h-full">
-          {/* Header */}
           <div className="p-6 border-b border-sidebar-border">
-            <h2 className="font-display text-lg font-semibold text-sidebar-foreground">
+            <p className="font-display text-lg font-semibold text-sidebar-foreground">
               {site.sidebar.title}
-            </h2>
-            <p className="text-xs text-sidebar-foreground/60 mt-1">
+            </p>
+            <p className="text-xs text-sidebar-foreground/75 mt-1">
               {site.sidebar.subtitle}
             </p>
           </div>
 
-          {/* Navigation */}
           <nav className="flex-1 overflow-y-auto p-4 space-y-1">
             {sections.map((section) => renderSection(section))}
           </nav>
 
-          {/* Footer */}
-          <div className="p-4 border-t border-sidebar-border text-xs text-sidebar-foreground/50">
+          <div className="p-4 border-t border-sidebar-border text-xs text-sidebar-foreground/75">
             By{" "}
             <a
               href={author.website ?? PERSONAL_SITE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackPersonalSiteClick("toc")}
+              onClick={() => trackAuthorSiteClick("toc")}
               className="underline-offset-2 hover:underline hover:text-sidebar-foreground transition-colors"
             >
               {author.name}
@@ -155,11 +175,11 @@ const TableOfContents = ({ sections, activeSection }: TableOfContentsProps) => {
         </div>
       </aside>
 
-      {/* Mobile Overlay */}
       {isMobileOpen && (
         <div
           className="fixed inset-0 bg-foreground/20 backdrop-blur-sm z-30 lg:hidden"
-          onClick={() => setIsMobileOpen(false)}
+          onClick={closeMobile}
+          aria-hidden="true"
         />
       )}
     </>
