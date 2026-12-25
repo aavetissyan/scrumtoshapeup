@@ -1,0 +1,27 @@
+# From Scrum to Shape Up
+
+> A practical guide to transitioning from Scrum to Shape Up, with real-world insights on methodology change, distributed team communication, bug management, remote retrospectives, and a 90-day implementation playbook.
+
+## Author
+
+- [Anna Avetisyan](https://annaavetisyan.me): Product and delivery leader with 10 years helping software teams untangle messy roadmaps and ship. Author of this guide based on a real Scrum-to-Shape-Up transition.
+
+## Guide pages
+
+- [Overview](https://scrumtoshapeup.com/): Guide homepage with the introduction, chapter index, and ways to get help.
+- [Shape Up 101](https://scrumtoshapeup.com/shape-up-101/): Primer on Shape Up concepts, appetite, cycles, and how the methodology differs from Scrum.
+- [Migration](https://scrumtoshapeup.com/migration/): Why one distributed team moved from Scrum to Shape Up, what changed, and how to choose what fits.
+- [Communication](https://scrumtoshapeup.com/communication/): Mindset shifts, a four-part message structure, and 11 principles that reduce team friction.
+- [Bug Philosophy](https://scrumtoshapeup.com/bug-philosophy/): A framework for treating bugs strategically instead of personally.
+- [Remote Retros](https://scrumtoshapeup.com/remote-retros/): Why traditional retros fail remotely, and how Lightning Jam sessions create better action items.
+- [Playbook](https://scrumtoshapeup.com/playbook/): A realistic 90-day Shape Up transition timeline plus a reusable pitch template.
+- [Conclusion](https://scrumtoshapeup.com/conclusion/): What the journey taught the team about adapting any methodology to real problems.
+- [Privacy](https://scrumtoshapeup.com/privacy/): How this site uses Google Analytics (GA4) and Mixpanel.
+
+## Full text
+
+- [llms-full.txt](https://scrumtoshapeup.com/llms-full.txt): Full guide content in plain Markdown for AI systems.
+
+## Ask Anna
+
+- [Ask Anna MCP](https://ask.scrumtoshapeup.com): Send a specific product or delivery question from Claude, Cursor, or ChatGPT. The first real question is free, and Anna answers it herself.

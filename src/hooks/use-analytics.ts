@@ -1,4 +1,7 @@
+"use client";
+
 import { useEffect, useCallback, useRef } from "react";
+import { PERSONAL_SITE_URL } from "@/lib/chapters";
 
 declare global {
   interface Window {
@@ -6,35 +9,37 @@ declare global {
   }
 }
 
-// Analytics event types
 type AnalyticsEvent = {
   event: string;
   category: string;
   label?: string;
   value?: number;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 };
 
-const PERSONAL_SITE_URL = "https://annaavetisyan.me";
+const safeGtag = (...args: unknown[]) => {
+  try {
+    if (typeof window !== "undefined" && typeof window.gtag === "function") {
+      window.gtag(...args);
+    }
+  } catch {
+    // Analytics must never break the UI
+  }
+};
 
-// Simple analytics tracker that logs events and forwards to GA4 when available
 const trackEvent = (eventData: AnalyticsEvent) => {
-  // Log to console in development
   if (process.env.NODE_ENV === "development") {
     console.log("[Analytics]", eventData);
   }
 
-  if (typeof window !== "undefined" && typeof window.gtag === "function") {
-    window.gtag("event", eventData.event, {
-      event_category: eventData.category,
-      event_label: eventData.label,
-      value: eventData.value,
-      ...eventData.metadata,
-    });
-  }
+  safeGtag("event", eventData.event, {
+    event_category: eventData.category,
+    event_label: eventData.label,
+    value: eventData.value,
+    ...eventData.metadata,
+  });
 };
 
-// Track page views
 export const usePageView = (pageName: string) => {
   useEffect(() => {
     trackEvent({
@@ -45,48 +50,49 @@ export const usePageView = (pageName: string) => {
   }, [pageName]);
 };
 
-// Track scroll depth
 export const useScrollDepth = () => {
   const milestones = useRef<Set<number>>(new Set());
-  
+
   useEffect(() => {
     if (typeof window === "undefined") return;
-    
+
+    milestones.current = new Set();
+
     const handleScroll = () => {
       const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) return;
+
       const scrollPercent = Math.round((scrollTop / docHeight) * 100);
-      
-      const checkpoints = [25, 50, 75, 90, 100];
-      
+      const checkpoints = [25, 50, 75, 100] as const;
+
       checkpoints.forEach((checkpoint) => {
         if (scrollPercent >= checkpoint && !milestones.current.has(checkpoint)) {
           milestones.current.add(checkpoint);
-          trackEvent({
-            event: "scroll_depth",
-            category: "Engagement",
-            label: `${checkpoint}%`,
-            value: checkpoint,
-          });
+          safeGtag("event", "scroll_depth", { percent: checkpoint });
         }
       });
     };
-    
+
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 };
 
-// Track time on page
 export const useTimeOnPage = () => {
   const startTime = useRef(Date.now());
   const intervals = useRef<Set<number>>(new Set());
-  
+
   useEffect(() => {
+    startTime.current = Date.now();
+    intervals.current = new Set();
+
     const checkTimeSpent = () => {
       const timeSpent = Math.floor((Date.now() - startTime.current) / 1000);
-      const checkpoints = [30, 60, 120, 300, 600]; // seconds
-      
+      const checkpoints = [30, 60, 120, 300, 600];
+
       checkpoints.forEach((checkpoint) => {
         if (timeSpent >= checkpoint && !intervals.current.has(checkpoint)) {
           intervals.current.add(checkpoint);
@@ -99,21 +105,20 @@ export const useTimeOnPage = () => {
         }
       });
     };
-    
+
     const interval = setInterval(checkTimeSpent, 5000);
     return () => clearInterval(interval);
   }, []);
 };
 
-// Track section visibility
 export const useSectionView = (sectionId: string, sectionName: string) => {
   const hasTracked = useRef(false);
-  
+
   useEffect(() => {
     if (typeof document === "undefined") return;
     const element = document.getElementById(sectionId);
     if (!element) return;
-    
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -130,25 +135,26 @@ export const useSectionView = (sectionId: string, sectionName: string) => {
       },
       { threshold: 0.5 }
     );
-    
+
     observer.observe(element);
     return () => observer.disconnect();
   }, [sectionId, sectionName]);
 };
 
-// Track click events
 export const useTrackClick = () => {
-  return useCallback((category: string, label: string, metadata?: Record<string, any>) => {
-    trackEvent({
-      event: "click",
-      category,
-      label,
-      metadata,
-    });
-  }, []);
+  return useCallback(
+    (category: string, label: string, metadata?: Record<string, unknown>) => {
+      trackEvent({
+        event: "click",
+        category,
+        label,
+        metadata,
+      });
+    },
+    []
+  );
 };
 
-// Track social shares
 export const trackSocialShare = (platform: string) => {
   trackEvent({
     event: "social_share",
@@ -157,7 +163,6 @@ export const trackSocialShare = (platform: string) => {
   });
 };
 
-// Track TOC navigation
 export const trackTocClick = (sectionName: string) => {
   trackEvent({
     event: "toc_navigation",
@@ -166,7 +171,6 @@ export const trackTocClick = (sectionName: string) => {
   });
 };
 
-// Track external link clicks
 export const trackExternalLink = (url: string, linkName: string) => {
   trackEvent({
     event: "external_link_click",
@@ -176,27 +180,28 @@ export const trackExternalLink = (url: string, linkName: string) => {
   });
 };
 
-// Track support/donation clicks
-export const trackSupportClick = () => {
-  trackEvent({
-    event: "support_click",
-    category: "Conversion",
-    label: "Support Guide",
+export const trackAskAnnaClick = (placement: "mid_guide" | "footer") => {
+  safeGtag("event", "ask_anna_click", { placement });
+};
+
+export const trackConsultingEmailClick = () => {
+  safeGtag("event", "consulting_email_click");
+};
+
+export const trackConsultingCopyEmail = () => {
+  safeGtag("event", "consulting_copy_email");
+};
+
+export const trackAuthorSiteClick = (
+  location: "hero" | "footer" | "toc" | "about" | "conversion"
+) => {
+  safeGtag("event", "author_site_click", {
+    link_url: PERSONAL_SITE_URL,
+    location,
   });
 };
 
-// Track clicks to Anna's personal site
-export const trackPersonalSiteClick = (location: string) => {
-  trackEvent({
-    event: "personal_site_click",
-    category: "Outbound",
-    label: "Personal Site",
-    metadata: {
-      link_url: PERSONAL_SITE_URL,
-      location,
-      source_site: "scrumtoshapeup",
-    },
-  });
-};
+/** @deprecated Use trackAuthorSiteClick */
+export const trackPersonalSiteClick = trackAuthorSiteClick;
 
 export { PERSONAL_SITE_URL };

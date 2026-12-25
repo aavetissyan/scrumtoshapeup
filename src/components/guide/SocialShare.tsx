@@ -1,60 +1,58 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Twitter, Linkedin, Share2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { trackSocialShare } from "@/hooks/use-analytics";
+import { SITE_URL } from "@/lib/chapters";
 
-const SocialShare = () => {
-  const [pageUrl, setPageUrl] = useState("");
-  const pageTitle = encodeURIComponent(
-    "From Scrum to Shape Up: Real-World Insights for Distributed Teams"
-  );
+type SocialShareProps = {
+  path?: string;
+  title?: string;
+};
+
+const SocialShare = ({
+  path = "/",
+  title = "From Scrum to Shape Up: Real-World Insights for Distributed Teams",
+}: SocialShareProps) => {
+  const [pageUrl, setPageUrl] = useState(`${SITE_URL}${path}`);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      setPageUrl(encodeURIComponent(window.location.href));
+      setPageUrl(window.location.href);
     }
   }, []);
 
-  const shareOnTwitter = () => {
-    if (!pageUrl) return;
-    trackSocialShare("Twitter");
-    const twitterUrl = `https://twitter.com/intent/tweet?url=${pageUrl}&text=${pageTitle}`;
-    window.open(twitterUrl, "_blank", "width=550,height=420");
-  };
-
-  const shareOnLinkedIn = () => {
-    if (!pageUrl) return;
-    trackSocialShare("LinkedIn");
-    const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
-    window.open(linkedInUrl, "_blank", "width=550,height=420");
-  };
+  const encodedUrl = encodeURIComponent(pageUrl);
+  const encodedTitle = encodeURIComponent(title);
+  const twitterHref = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`;
+  const linkedInHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
 
   return (
-    <div className="flex items-center gap-3 py-6 border-t border-b border-border/50 my-12">
-      <span className="text-sm text-muted-foreground flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-3 py-6 border-t border-b border-border/50 my-12">
+      <span className="text-sm text-foreground/70 flex items-center gap-2">
         <Share2 className="w-4 h-4" />
         Share this guide:
       </span>
-      <Button
-        variant="outline"
-        size="sm"
-        className="gap-2"
-        onClick={shareOnTwitter}
+      <a
+        href={twitterHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackSocialShare("Twitter")}
+        className="inline-flex items-center gap-2 rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
       >
         <Twitter className="w-4 h-4" />
         Twitter
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
-        className="gap-2"
-        onClick={shareOnLinkedIn}
+      </a>
+      <a
+        href={linkedInHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackSocialShare("LinkedIn")}
+        className="inline-flex items-center gap-2 rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
       >
         <Linkedin className="w-4 h-4" />
         LinkedIn
-      </Button>
+      </a>
     </div>
   );
 };

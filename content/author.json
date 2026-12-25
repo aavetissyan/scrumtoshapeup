@@ -3,12 +3,12 @@
   "website": "https://annaavetisyan.me",
   "linkedIn": "https://www.linkedin.com/in/annaav/",
   "email": "aavetissyan@gmail.com",
-  "twitter": "@annaav",
+  "twitter": "@anachiee",
 
   "bio": {
     "title": "About the Author",
     "paragraph1": "Anna Avetisyan is a Senior Technical Program Manager specializing in Agile transformations and product team operations. After successfully implementing Shape Up at an e-sports startup, she documented these insights to help other teams navigate similar challenges.",
-    "paragraph2": "This guide represents battle-tested insights from real-world implementation—not theoretical frameworks, but practical lessons learned from the trenches of product development."
+    "paragraph2": "This guide represents battle-tested insights from real-world implementation, not theoretical frameworks, but practical lessons learned from the trenches of product development."
   },
 
   "footer": {
@@ -19,7 +19,6 @@
 
   "buttons": {
     "linkedin": "Connect on LinkedIn",
-    "email": "Get in Touch",
-    "support": "Support this guide"
+    "email": "Get in Touch"
   }
 }

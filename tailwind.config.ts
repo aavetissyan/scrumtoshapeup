@@ -27,8 +27,17 @@ export default {
   				'system-ui',
   				'sans-serif'
   			],
+  			sans: [
+  				'Source Sans 3',
+  				'system-ui',
+  				'sans-serif'
+  			],
+  			serif: [
+  				'Playfair Display',
+  				'Georgia',
+  				'serif'
+  			],
   			mono: [
-  				'Space Mono',
   				'ui-monospace',
   				'SFMono-Regular',
   				'Menlo',
@@ -37,28 +46,6 @@ export default {
   				'Liberation Mono',
   				'Courier New',
   				'monospace'
-  			],
-  			sans: [
-  				'Inter',
-  				'ui-sans-serif',
-  				'system-ui',
-  				'-apple-system',
-  				'BlinkMacSystemFont',
-  				'Segoe UI',
-  				'Roboto',
-  				'Helvetica Neue',
-  				'Arial',
-  				'Noto Sans',
-  				'sans-serif'
-  			],
-  			serif: [
-  				'Lora',
-  				'ui-serif',
-  				'Georgia',
-  				'Cambria',
-  				'Times New Roman',
-  				'Times',
-  				'serif'
   			]
   		},
   		colors: {
