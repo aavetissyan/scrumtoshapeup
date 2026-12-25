@@ -26,6 +26,13 @@ const GuideShell = ({
   useEffect(() => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
 
+    const main = document.getElementById("main-content");
+    if (main instanceof HTMLElement) {
+      // Keep focus in the content region after client navigations so the
+      // skip link does not remain focused and become visible.
+      main.focus({ preventScroll: true });
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -57,7 +64,7 @@ const GuideShell = ({
     }
 
     return () => observer.disconnect();
-  }, [activeChapterSlug]);
+  }, [activeChapterSlug, pageName]);
 
   const navSections = [
     {
@@ -92,7 +99,11 @@ const GuideShell = ({
           activeChapterSlug={activeChapterSlug}
         />
 
-        <main id="main-content" className="lg:ml-72 min-h-screen">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="lg:ml-72 min-h-screen outline-none"
+        >
           <div className="max-w-[720px] mx-auto px-6 pt-16 pb-12 lg:py-16">
             {children}
             <AuthorFooter />
